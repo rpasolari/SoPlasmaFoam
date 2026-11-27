@@ -10,7 +10,7 @@ EXE_INC = \
     -I$(SoPlasmaFoam_SRC)/models/plasmaModels/genericPlasmaProperties/lnInclude
 
 LIB_LIBS = \
-    -L$(FOAM_USER_LIBBIN) \
+    -L$(SoPlasmaFoam_LIBBIN) \
     -lfiniteVolume \
     -lmeshTools \
     -lOpenFOAM \

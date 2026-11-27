@@ -23,7 +23,7 @@ LIB_LIBS = \
     -lsampling \
     -lsurfMesh \
     -lfieldFunctionObjects \
-    -L$(FOAM_USER_LIBBIN) \
+    -L$(SoPlasmaFoam_LIBBIN) \
     -lamrLoadPolicies \
     -lamrDynamicMesh \
     -lamrIndicators \

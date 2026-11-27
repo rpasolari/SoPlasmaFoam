@@ -1,3 +1,3 @@
 multiRegionElectrostaticFoam.C
 
-EXE = $(FOAM_USER_APPBIN)/multiRegionElectrostaticFoam
+EXE = $(SoPlasmaFoam_APPBIN)/multiRegionElectrostaticFoam

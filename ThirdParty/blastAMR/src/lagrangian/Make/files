@@ -3,4 +3,4 @@ cloudSupport/cloudHandler/cloudHandler.C
 cloudSupport/handlers/kinematicCloudHandler.C
 cloudSupport/handlers/passiveCloudHandler.C
 
-LIB = $(FOAM_USER_LIBBIN)/libamrLagrangian
+LIB = $(SoPlasmaFoam_LIBBIN)/libamrLagrangian

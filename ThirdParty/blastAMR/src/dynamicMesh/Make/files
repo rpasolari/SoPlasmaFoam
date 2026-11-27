@@ -34,4 +34,4 @@ meshTools/dynMeshTools.C
 
 amrCore/amrCore.C
 
-LIB = $(FOAM_USER_LIBBIN)/libamrDynamicMesh
+LIB = $(SoPlasmaFoam_LIBBIN)/libamrDynamicMesh

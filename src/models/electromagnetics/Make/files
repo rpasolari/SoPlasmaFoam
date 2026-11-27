@@ -2,4 +2,4 @@ electromagneticsModel.C
 electrostaticModels/singleRegionPoisson/singleRegionPoisson.C
 electrostaticModels/multiRegionPoisson/multiRegionPoisson.C
 
-LIB = $(FOAM_USER_LIBBIN)/libplasmaElectromagnetics
+LIB = $(SoPlasmaFoam_LIBBIN)/libplasmaElectromagnetics

@@ -415,7 +415,7 @@ bool Foam::cpuLoadPolicy::canBalance()
             // Give a few timesteps after reset before failing
             FatalErrorInFunction
                 << "Seems like MPI call interception is not working. Make sure to preload the intercepting libraries:"
-                << nl << nl << "LD_PRELOAD=\"$FOAM_USER_LIBBIN/libamrLoadPolicies.so $FOAM_USER_LIBBIN/libamrCPULoad.so\" <your-solver-command>"
+                << nl << nl << "LD_PRELOAD=\"$SoPlasmaFoam_LIBBIN/libamrLoadPolicies.so $SoPlasmaFoam_LIBBIN/libamrCPULoad.so\" <your-solver-command>"
                 << nl << nl << "Library loading order is important, libamrCPULoad.so must load before MPI libs."
                 << nl << "So, no point in continuing..."
                 << abort(FatalError);

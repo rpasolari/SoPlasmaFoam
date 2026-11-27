@@ -2,4 +2,4 @@ controls/timeControl/plasmaTimeControl.C
 
 diagnostics/plasmaSimulationDiagnostics/plasmaSimulationDiagnostics.C
 
-LIB = $(FOAM_USER_LIBBIN)/libplasmaTools
+LIB = $(SoPlasmaFoam_LIBBIN)/libplasmaTools

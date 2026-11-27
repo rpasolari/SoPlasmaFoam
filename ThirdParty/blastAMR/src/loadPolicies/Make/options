@@ -8,4 +8,4 @@ LIB_LIBS = \
     -lmeshTools \
     -lfiniteVolume \
     -llagrangian \
-    -L$(FOAM_USER_LIBBIN) -lamrLagrangian
+    -L$(SoPlasmaFoam_LIBBIN) -lamrLagrangian

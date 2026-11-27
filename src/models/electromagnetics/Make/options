@@ -8,7 +8,7 @@ EXE_INC = \
     -I$(SoPlasmaFoam_SRC)/profilers/lnInclude
 
 LIB_LIBS = \
-    -L$(FOAM_USER_LIBBIN) \
+    -L$(SoPlasmaFoam_LIBBIN) \
     -lfiniteVolume \
     -lfvOptions \
     -lmeshTools \

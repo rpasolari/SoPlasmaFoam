@@ -14,6 +14,11 @@ set -e	# Exit on first error
 # Move to script directory (in case called from elsewhere)
 cd "${0%/*}" || exit 1
 
+# Install into this tree's own folders (set by etc/bashrc), never the shared OpenFOAM user folder
+: "${SoPlasmaFoam_LIBBIN:?SoPlasmaFoam environment not set. Source OpenFOAM, then SoPlasmaFoam/etc/bashrc}" \
+  "${SoPlasmaFoam_APPBIN:?SoPlasmaFoam environment not set. Source OpenFOAM, then SoPlasmaFoam/etc/bashrc}"
+mkdir -p "$SoPlasmaFoam_LIBBIN" "$SoPlasmaFoam_APPBIN"
+
 # Libraries
 echo "Building Libraries..."
 echo "-------------------------------------"
@@ -45,6 +50,6 @@ echo ""
 echo
 echo "-------------------------------------"
 echo -e "${GREEN}Build complete.${NC}"
-echo "Libraries are in: \$FOAM_USER_LIBBIN ($FOAM_USER_LIBBIN)"
-echo "Solvers are in:   \$FOAM_USER_APPBIN ($FOAM_USER_APPBIN)"
+echo "Libraries are in: \$SoPlasmaFoam_LIBBIN ($SoPlasmaFoam_LIBBIN)"
+echo "Solvers are in:   \$SoPlasmaFoam_APPBIN ($SoPlasmaFoam_APPBIN)"
 echo "-------------------------------------"

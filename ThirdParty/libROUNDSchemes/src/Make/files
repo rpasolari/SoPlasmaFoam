@@ -4,4 +4,4 @@ ROUNDA.C
 ROUNDAplus.C
 ROUNDL.C
 
-LIB = $(FOAM_USER_LIBBIN)/libROUNDSchemes
+LIB = $(SoPlasmaFoam_LIBBIN)/libROUNDSchemes

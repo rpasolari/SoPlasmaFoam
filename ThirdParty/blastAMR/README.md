@@ -36,5 +36,5 @@ To get started, you can visit the one and only [wiki page](https://github.com/ST
 
 ## Quick Notes
 
-- Everything compiles to your `$FOAM_USER_LIBBIN` with a recent ESI ([openfoam.com](https://openfoam.com)) version.
+- Everything compiles to your `$SoPlasmaFoam_LIBBIN` with a recent ESI ([openfoam.com](https://openfoam.com)) version.
 - Our favorite refinement cell selector is the [`coded`](https://github.com/STFS-TUDa/blastAMR/blob/0e70469d718ee53a5ce892e0e24a4f940bfba369/tutorials/poly_freelyPropFlame2D_H2/constant/dynamicMeshDict#L25). Although a wide range of selectors is provided, they are not well tested. So, use the coded refinement whenever possible.

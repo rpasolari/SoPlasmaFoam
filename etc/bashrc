@@ -23,3 +23,37 @@ export SoPlasmaFoam_TUTORIALS="$SoPlasmaFoam/tutorials"
 export SoPlasmaFoam_SRC="$SoPlasmaFoam/src"
 
 export SoPlasmaFoam_THIRD_PARTY="$SoPlasmaFoam/ThirdParty"
+
+# Install folders of this tree (separate from OpenFOAM's $FOAM_USER_*)
+if [ -z "$WM_OPTIONS" ]
+then
+    echo "SoPlasmaFoam: source OpenFOAM before this file; install folders not set" 1>&2
+else
+    # Undo what the previously loaded environment added
+    unset $SOPLASMA_ADDED_VARS
+    _sp_drop()
+    {
+        local out="" p IFS=:
+        for p in $1
+        do
+            [ "$p" = "$2" ] || out="${out:+$out:}$p"
+        done
+        printf '%s' "$out"
+    }
+    PATH="$(_sp_drop "$PATH" "$SOPLASMA_ADDED_BIN")"
+    LD_LIBRARY_PATH="$(_sp_drop "$LD_LIBRARY_PATH" "$SOPLASMA_ADDED_LIB")"
+    unset -f _sp_drop
+
+    export SoPlasmaFoam_VERSION="X"
+    export SoPlasmaFoam_USER_DIR="$HOME/SoPlasmaFoam/${USER:-user}-$SoPlasmaFoam_VERSION"
+    export SoPlasmaFoam_APPBIN="$SoPlasmaFoam_USER_DIR/platforms/$WM_OPTIONS/bin"
+    export SoPlasmaFoam_LIBBIN="$SoPlasmaFoam_USER_DIR/platforms/$WM_OPTIONS/lib"
+
+    # Remember what this environment adds, so the next one can undo it
+    export SOPLASMA_ADDED_VARS="SoPlasmaFoam_VERSION SoPlasmaFoam_USER_DIR SoPlasmaFoam_APPBIN SoPlasmaFoam_LIBBIN"
+    export SOPLASMA_ADDED_BIN="$SoPlasmaFoam_APPBIN"
+    export SOPLASMA_ADDED_LIB="$SoPlasmaFoam_LIBBIN"
+
+    export PATH="$SoPlasmaFoam_APPBIN:$PATH"
+    export LD_LIBRARY_PATH="$SoPlasmaFoam_LIBBIN:$LD_LIBRARY_PATH"
+fi

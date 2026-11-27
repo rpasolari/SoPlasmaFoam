@@ -1,4 +1,4 @@
 loadPolicy/loadPolicy.C
 cellCountPolicy/cellCountPolicy.C
 
-LIB = $(FOAM_USER_LIBBIN)/libamrLoadPolicies
+LIB = $(SoPlasmaFoam_LIBBIN)/libamrLoadPolicies

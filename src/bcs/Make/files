@@ -10,4 +10,4 @@ plasmaTransportBcs/ddWallFluxImplicit/electronDDWallFluxImplicit/electronDDWallF
 plasmaTransportBcs/ddWallFluxImplicit/ionDDWallFluxImplicit/ionDDWallFluxImplicitFvPatchScalarField.C
 plasmaTransportBcs/ddWallFluxImplicit/neutralDDWallFluxImplicit/neutralDDWallFluxImplicitFvPatchScalarField.C
 
-LIB = $(FOAM_USER_LIBBIN)/libplasmaBcs
+LIB = $(SoPlasmaFoam_LIBBIN)/libplasmaBcs

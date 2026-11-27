@@ -6,7 +6,7 @@ cd "${0%/*}" || exit                                # Run from this directory
 # Remove library files
 # - regular and mpi-specific locations
 
-for libDir in "$FOAM_LIBBIN" "$FOAM_SITE_LIBBIN" "$FOAM_USER_LIBBIN"
+for libDir in "$SoPlasmaFoam_LIBBIN"
 do
     if [ -d "$libDir" ]
     then

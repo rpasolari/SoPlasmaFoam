@@ -15,4 +15,4 @@ codedErrorEstimator/codedErrorEstimator.C
 
 fvPatchFields/derived/coupledMaxError/coupledMaxErrorFvPatchScalarField.C
 
-LIB = $(FOAM_USER_LIBBIN)/libamrIndicators
+LIB = $(SoPlasmaFoam_LIBBIN)/libamrIndicators

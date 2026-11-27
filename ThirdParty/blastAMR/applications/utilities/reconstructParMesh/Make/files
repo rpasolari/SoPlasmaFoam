@@ -2,4 +2,4 @@ polyMeshAdder/polyMeshAdder.C
 fvMeshAdder/fvMeshAdder.C
 reconstructParMesh.C
 
-EXE = $(FOAM_USER_APPBIN)/reconstructParMesh
+EXE = $(SoPlasmaFoam_APPBIN)/reconstructParMesh

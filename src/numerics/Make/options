@@ -5,7 +5,7 @@ EXE_INC = \
     -I$(SoPlasmaFoam_SRC)/constants/lnInclude
 
 LIB_LIBS = \
-    -L$(FOAM_USER_LIBBIN) \
+    -L$(SoPlasmaFoam_LIBBIN) \
     -lfiniteVolume \
     -lOpenFOAM \
     -lmeshTools \

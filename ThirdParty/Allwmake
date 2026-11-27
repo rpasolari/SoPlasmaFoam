@@ -19,7 +19,14 @@ FAILED=()
 echo ">>> Building petsc4Foam"
 echo "----------------------------------------------"
 
-if ./petsc4Foam/Allwmake -prefix=openfoam; then
+if [ ! -d "${PETSC_ARCH_PATH:-}" ] && [ ! -d "${PETSC_DIR:-}" ]
+then
+    echo "PETSC_DIR='${PETSC_DIR:-}' is not an existing folder."
+    echo "Set PETSC_DIR and PETSC_ARCH (docs/getting_started/petsc4foam.md); skipping petsc4Foam."
+    petscMissing=true
+fi
+
+if [ -z "$petscMissing" ] && ./petsc4Foam/Allwmake; then
     echo -e "${GREEN}>>> petsc4Foam built successfully${NC}"
 else
     echo -e "${RED}>>> petsc4Foam build FAILED (ignored)${NC}"

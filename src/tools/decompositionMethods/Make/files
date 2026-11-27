@@ -2,4 +2,4 @@ constraints = decompositionConstraints
 
 $(constraints)/preserveMappedInterface/preserveMappedInterfaceConstraint.C
 
-LIB = $(FOAM_USER_LIBBIN)/libplasmaDecompositionMethods
+LIB = $(SoPlasmaFoam_LIBBIN)/libplasmaDecompositionMethods

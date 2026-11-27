@@ -22,13 +22,12 @@ This toolkit has been tested with:
 
 ## PETSc Installation / Setup 
 
-### 1. Go to ThirdParty directory (*OF Directory*) and download PETSc
+### 1. Download PETSc
 
-If OpenFOAM is installed in your `$HOME` directory as described in  
-[`README.md`](../README.md), run:
+PETSc is installed independently of OpenFOAM, so a single PETSc can be shared by every SoPlasma installation. Any folder works; this guide uses `~/petsc`:
 
 ```bash
-cd ~/OpenFOAM/ThirdParty-v2412
+mkdir -p ~/petsc && cd ~/petsc
 git clone -b release https://gitlab.com/petsc/petsc.git petsc-3.24.0
 cd petsc-3.24.0
 git checkout v3.24.0    # pin exactly to v3.24.0
@@ -41,9 +40,11 @@ make distclean >/dev/null 2>&1 || true
 rm -rf DPInt32
 rm -rf DPInt32-cuda
 ```
-⚠️ IMPORTANT: If your OpenFOAM installation is in a system-protected directory, you may need to run these commands with `sudo`.
+(On a fresh clone there is nothing to clean; this step is only needed when you reuse an existing PETSc folder.)
 
 ### 3. Configure PETSc
+
+⚠️ **IMPORTANT:** If `PETSC_DIR` or `PETSC_ARCH` are already set in your terminal (for example from an earlier PETSc install), run `unset PETSC_DIR PETSC_ARCH` first. Otherwise `./configure` stops with *"PETSC_DIR … MUST be the current directory"*.
 
 #### A. Configure - **NO CUDA**
 
@@ -117,21 +118,23 @@ Then add the following lines:
 #### A. **NO CUDA**
 
 ```bash
-export PETSC_DIR=$HOME/OpenFOAM/ThirdParty-v2412/petsc-3.24.0
+export PETSC_DIR=$HOME/petsc/petsc-3.24.0
 export PETSC_ARCH=DPInt32
 export LD_LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LD_LIBRARY_PATH
 ```
 
-⚠️ **IMPORTANT:** Replace `$HOME/OpenFOAM/ThirdParty-v2412/petsc-3.24.0` with the actual path of your OpenFOAM installation.
+⚠️ **IMPORTANT:** PETSc can be installed anywhere: set `PETSC_DIR` to the folder where you cloned it.
 
 #### B. WITH CUDA
 
 ```bash
-export PETSC_DIR=$HOME/OpenFOAM/ThirdParty-v2412/petsc-3.24.0
+export PETSC_DIR=$HOME/petsc/petsc-3.24.0
 export PETSC_ARCH=DPInt32-cuda
 export LD_LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LD_LIBRARY_PATH
 ```
-⚠️ **IMPORTANT:** Replace `$HOME/OpenFOAM/ThirdParty-v2412/petsc-3.24.0` with the actual path of your OpenFOAM installation.
+⚠️ **IMPORTANT:** PETSc can be installed anywhere: set `PETSC_DIR` to the folder where you cloned it.
+
+After saving, run `source ~/.bashrc` (or open a new terminal) and check `echo $PETSC_DIR` before building PETSc or petsc4Foam.
 
 ⚠️ **IMPORTANT: WSL2 GPU Notice**  
 
@@ -161,7 +164,7 @@ make PETSC_DIR=$PWD PETSC_ARCH=$PETSC_ARCH check
 ---
 
 ##  petsc4foam Installation / Setup
-> **Note:** *`petsc4Foam` is automatically compiled during the build of the `SoPlasmaFoam` **as long as PETSc is already installed on your system**. When you install the toolkit after installing PETSc, it will detect PETSc and build `petsc4Foam` automatically.*
+> **Note:** *`petsc4Foam` is automatically compiled during the build of the `SoPlasmaFoam` **as long as PETSc is installed and `PETSC_DIR` / `PETSC_ARCH` are set (step 4 above)**. When you install the toolkit after installing PETSc, it will detect PETSc and build `petsc4Foam` automatically.*
 
 > *If the `SoPlasmaFoam` was installed **before** PETSc, then `petsc4Foam` will not have been built. In that case, after installing PETSc manually (following the steps above), you need to compile `petsc4Foam` yourself by following the steps below.*
 
@@ -178,7 +181,7 @@ cd $So_PLASMA_THIRD_PARTY/petsc4Foam
 ### 2. Build petsc4foam
 
 ```bash
-./Allwmake -prefix=openfoam
+./Allwmake
 ```
 
 ### 3. Ensure that petsc4Foam is installed

@@ -17,7 +17,7 @@ LIB_LIBS = \
     -ldynamicFvMesh \
     -ldecompositionMethods \
     -llagrangian \
-    -L$(FOAM_USER_LIBBIN) \
+    -L$(SoPlasmaFoam_LIBBIN) \
     -lamrDynamicMesh \
     -lamrLoadPolicies \
     -lamrIndicators \

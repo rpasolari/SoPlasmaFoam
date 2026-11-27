@@ -170,13 +170,15 @@ foamVersion   # should print: OpenFOAM-v2412
 
 Choose the directory where you want to install **SoPlasmaFoam**, then download the toolkit by cloning the GitHub repository.
 
-#### Example: Install SoPlasmaFoam in your home directory
+#### Example: Install SoPlasmaFoam on your Desktop
 
 ```bash
-cd ~
+cd ~/Desktop
 git clone https://github.com/rpasolari/SoPlasmaFoam.git
 cd SoPlasmaFoam
 ```
+
+⚠️ **WARNING:** Do **not** clone SoPlasmaFoam into `~/SoPlasmaFoam` (directly in your home folder). That folder is where the build is installed (`~/SoPlasmaFoam/<user>-<version>/`), so the source code and the compiled files would end up mixed together. Use any other location, such as the Desktop as above.
 
 Activate the toolkit environment (so OpenFOAM can detect its extensions):
 ```bash
@@ -194,7 +196,7 @@ gedit ~/.bashrc
 Then add the following line at the end of the file (adjust the path to match where you installed the toolkit):
 
 ```bash
-source $HOME/SoPlasmaFoam/etc/bashrc
+source $HOME/Desktop/SoPlasmaFoam/etc/bashrc
 ```
 
 Save the file, then reload your shell configuration:
@@ -216,6 +218,15 @@ From inside the SoPlasmaFoam directory, compile everything:
 ./Allwmake
 ```
 If the compilation finishes without errors, the installation is complete.
+
+**Where it installs:** the libraries and solvers are installed into their own folders, not into the OpenFOAM user folder:
+
+```
+$SoPlasmaFoam_LIBBIN   # ~/SoPlasmaFoam/<user>-<version>/platforms/<WM_OPTIONS>/lib
+$SoPlasmaFoam_APPBIN   # ~/SoPlasmaFoam/<user>-<version>/platforms/<WM_OPTIONS>/bin
+```
+
+OpenFOAM must be sourced **before** `etc/bashrc` (the `source` line above must come after the OpenFOAM one in `~/.bashrc`), otherwise `./Allwmake` stops with an error.
 
 ⚠️ **IMPORTANT:** Some ThirdParty packages included with the SoPlasmaFoam (but not required as prerequisites) may fail to build (for example, **petsc4foam**). To install these optional components, refer to the corresponding instructions in the `docs/` directory.
 

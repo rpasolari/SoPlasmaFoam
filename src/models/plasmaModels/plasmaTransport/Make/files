@@ -7,4 +7,4 @@ plasmaTransportModels/driftDiffusion/driftDiffusion.C
 plasmaMobilityModels/plasmaMobilityModel.C
 plasmaDiffusivityModels/plasmaDiffusivityModel.C
 
-LIB = $(FOAM_USER_LIBBIN)/libplasmaTransport
+LIB = $(SoPlasmaFoam_LIBBIN)/libplasmaTransport

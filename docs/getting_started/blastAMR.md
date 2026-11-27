@@ -33,7 +33,7 @@ cd $SoPlasmaFoam_THIRD_PARTY/blastAMR
 ### 2. Build blastAMR
 
 ```bash
-./Allwmake -prefix=openfoam
+./Allwmake
 ```
 
 ### 3. Ensure that blastAMR is installed

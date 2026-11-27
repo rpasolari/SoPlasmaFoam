@@ -5,4 +5,4 @@ plasmaEnergyModels/isothermalEnergyModel/isothermalEnergyModel.C
 plasmaEnergyModels/gasTemperatureEnergyModel/gasTemperatureEnergyModel.C
 plasmaEnergyModels/localFieldEnergyModel/localFieldEnergyModel.C
 
-LIB = $(FOAM_USER_LIBBIN)/libplasmaEnergy
+LIB = $(SoPlasmaFoam_LIBBIN)/libplasmaEnergy

@@ -7,7 +7,7 @@ EXE_INC = \
 
 
 LIB_LIBS = \
-    -L$(FOAM_USER_LIBBIN) \
+    -L$(SoPlasmaFoam_LIBBIN) \
     -lfiniteVolume \
     -lmeshTools \
     -lOpenFOAM \
