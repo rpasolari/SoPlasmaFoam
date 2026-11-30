@@ -355,10 +355,10 @@ Foam::solverPerformance Foam::petscSolver::scalarSolve
         void (*f)(void) = NULL;
         PetscBool hypre_device = PETSC_FALSE;
 
+        AssertPETSc(KSPGetPC(ksp, &pc));
         #ifdef PETSC_HAVE_HYPRE_DEVICE
         AssertPETSc(PetscObjectTypeCompare((PetscObject)pc, PCHYPRE, &hypre_device));
         #endif
-        AssertPETSc(KSPGetPC(ksp, &pc));
         PetscObjectQueryFunction((PetscObject)pc, "PCSetCoordinates_C", &f);
 
         // Cell-centres are contiguous in memory (array of structures)

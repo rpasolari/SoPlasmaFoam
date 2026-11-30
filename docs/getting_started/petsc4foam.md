@@ -36,11 +36,11 @@ git checkout v3.24.0    # pin exactly to v3.24.0
 ### 2. Clean old builds
 
 ```bash
-make distclean >/dev/null 2>&1 || true
-rm -rf DPInt32
-rm -rf DPInt32-cuda
+rm -rf DPInt32          # CPU build (A below)
+rm -rf DPInt32-cuda     # CUDA build (B below)
 ```
-(On a fresh clone there is nothing to clean; this step is only needed when you reuse an existing PETSc folder.)
+Remove only the build you are about to configure again: A and B live side by side in the same PETSc folder. (On a fresh
+clone there is nothing to clean.)
 
 ### 3. Configure PETSc
 
@@ -69,6 +69,9 @@ rm -rf DPInt32-cuda
 ```
 
 #### B. Configure - **WITH CUDA**
+
+Optional, in addition to A, which stays the default. The options are those of A plus the four `--with-cuda*` lines and a
+different `--with-petsc-arch`.
 
 ⚠️ **IMPORTANT:** Before configuring, **CUDA Toolkit** must be installed.
 > See [`docs/cuda.md`](./cuda.md) for setup instructions.
@@ -127,39 +130,19 @@ export LD_LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LD_LIBRARY_PATH
 
 #### B. WITH CUDA
 
-```bash
-export PETSC_DIR=$HOME/petsc/petsc-3.24.0
-export PETSC_ARCH=DPInt32-cuda
-export LD_LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LD_LIBRARY_PATH
-```
-⚠️ **IMPORTANT:** PETSc can be installed anywhere: set `PETSC_DIR` to the folder where you cloned it.
+Keep the lines of A: the CPU build stays the default. The CUDA build is used only for GPU runs, see
+[Run on the GPU](#5-run-on-the-gpu-optional).
 
 After saving, run `source ~/.bashrc` (or open a new terminal) and check `echo $PETSC_DIR` before building PETSc or petsc4Foam.
-
-⚠️ **IMPORTANT: WSL2 GPU Notice**  
-
-When using **OpenFOAM + PETSc with CUDA under WSL2**, you probably need to disable CUDA-aware shared-memory MPI. WSL2 does **not fully support CUDA IPC / pinned memory**, which can cause crashes.
-
-Add this to your terminal or `~/.bashrc`:
-
-```bash
-export OMPI_MCA_btl=^smcuda
-export OMPI_MCA_pml=ob1
-export OMPI_MCA_opal_cuda_support=true
-```
-
-Reload:
-
-```bash
-source ~/.bashrc
-```
 
 ### 5. Build and check
 
 ```bash
-make PETSC_DIR=$PWD PETSC_ARCH=$PETSC_ARCH all -j$(nproc)
-make PETSC_DIR=$PWD PETSC_ARCH=$PETSC_ARCH check
+make PETSC_DIR=$PWD PETSC_ARCH=DPInt32 all -j$(nproc --all)
+make PETSC_DIR=$PWD PETSC_ARCH=DPInt32 check
 ```
+For B, the same with `PETSC_ARCH=DPInt32-cuda`. (`nproc --all`, because plain `nproc` follows `OMP_NUM_THREADS` and can
+report 1.)
 
 ---
 
@@ -175,7 +158,7 @@ Therefore, even if you have installed the official petsc4Foam, you must use the 
 ### 1. Go to petsc4Foam ThirdParty directory (SoPlasmaFoam)
 
 ```bash
-cd $So_PLASMA_THIRD_PARTY/petsc4Foam
+cd $SoPlasmaFoam_THIRD_PARTY/petsc4Foam
 ```
 
 ### 2. Build petsc4foam
@@ -202,3 +185,41 @@ libs
 
 For usage examples, see the `SoPlasmaFoam` [`tutorials`](../tutorials) or the official `petsc4foam` tutorials at <https://gitlab.com/petsc/petsc4foam>.
 
+## 5. Run on the GPU (optional)
+
+Needs the CUDA build of PETSc (B). The `libpetscFoam` built above uses the CPU build; for GPU runs build a second one
+against `DPInt32-cuda`, in its own folder (`cuda/` next to the CPU one). Once:
+
+```bash
+cd $SoPlasmaFoam_THIRD_PARTY/petsc4Foam
+wclean src/petsc4Foam
+PETSC_ARCH=DPInt32-cuda SoPlasmaFoam_LIBBIN=$SoPlasmaFoam_LIBBIN/cuda ./Allwmake
+wclean src/petsc4Foam && ./Allwmake     # back to the normal CPU build
+```
+
+Before a GPU run, in that terminal only:
+
+```bash
+export LD_LIBRARY_PATH=$SoPlasmaFoam_LIBBIN/cuda:$PETSC_DIR/DPInt32-cuda/lib:$LD_LIBRARY_PATH
+export PETSC_OPTIONS="-use_gpu_aware_mpi 0"
+```
+
+and add `mat_type aijcusparse;` to the PETSc options of the equation in `system/fvSolution`, e.g.:
+
+```
+petsc
+{
+    options
+    {
+        ksp_type  cg;
+        pc_type   hypre;
+        mat_type  aijcusparse;
+    }
+}
+```
+
+⚠️ **IMPORTANT:**
+- `-use_gpu_aware_mpi 0` is needed because Ubuntu's Open MPI is not CUDA-aware: without it the CUDA PETSc stops at the
+  start, even for CPU runs with hypre. With one MPI rank per GPU it costs nothing.
+- Do not set `OMPI_MCA_opal_cuda_support=true`: with this Open MPI the solver crashes at start-up.
+- Tested with one MPI rank (one GPU).

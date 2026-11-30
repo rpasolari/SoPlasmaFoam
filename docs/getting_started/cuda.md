@@ -45,7 +45,8 @@ Example expected output:
 +-----------------------------------------------------------------------------+
 ```
 
-If nvidia-smi returns command not found or errors, install the recommended driver:
+If nvidia-smi returns command not found or errors, install the recommended driver (native Ubuntu only; under WSL2 the
+driver comes from Windows: install or update it there, and never install a Linux driver inside WSL2):
 
 ```bash
 sudo ubuntu-drivers autoinstall
